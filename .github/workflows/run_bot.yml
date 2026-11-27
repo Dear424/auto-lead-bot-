@@ -1,0 +1,29 @@
+name: Auto Google Maps Lead Scraper
+
+on:
+  schedule:
+    - cron: '30 1 * * *'
+  workflow_dispatch:
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ดึงโค้ดจาก Repository
+        uses: actions/checkout@v4
+
+      - name: ตั้งค่า Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: ติดตั้งไลบรารีและ Playwright
+        run: |
+          pip install -r requirements.txt
+          playwright install chromium
+          playwright install-deps
+
+      - name: รันบอทหาลูกค้า
+        env:
+          APPS_SCRIPT_WEBHOOK_URL: ${{ secrets.APPS_SCRIPT_WEBHOOK_URL }}
+        run: python lead_scraper.py
