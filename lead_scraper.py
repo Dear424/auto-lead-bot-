@@ -3,10 +3,10 @@ import time
 import requests
 from playwright.sync_api import sync_playwright
 
-# ดึงค่า Webhook URL จาก GitHub Secrets (เพื่อความปลอดภัย)
+
 WEBHOOK_URL = os.environ.get("APPS_SCRIPT_WEBHOOK_URL")
 
-# รายการคำค้นหา (บอทจะสุ่มหรือวนลูปค้นหาให้)
+
 SEARCH_QUERIES = [
     "คลินิกทันตกรรม นนทบุรี",
     "ร้านตัดผมชาย รังสิต",
